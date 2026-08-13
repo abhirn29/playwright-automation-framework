@@ -1,0 +1,20 @@
+{
+  "users": {
+    "standard": {
+      "email": "abhirn@gmail.com",
+      "password": "Abhi@980"
+    }
+  },
+  "products": {
+    "zaraCoat": "ZARA COAT 3",
+    "adidas": "ADIDAS ORIGINAL",
+    "iphone": "iphone 13 pro"
+  },
+  "payment": {
+    "cardNumber": "4542 9931 9292 2293",
+    "expiryMonth": "09",
+    "expiryYear": "07",
+    "cardHolder": "Abhishek Tiwari",
+    "country": "India"
+  }
+}

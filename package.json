@@ -1,0 +1,41 @@
+{
+  "name": "playwright-automation-framework",
+  "version": "1.0.0",
+  "description": "Enterprise-grade end-to-end testing framework built with Playwright using Page Object Model (POM) pattern",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "lint": "eslint . --ext .js",
+    "clean": "rm -rf test-results playwright-report"
+  },
+  "keywords": [
+    "playwright",
+    "automation",
+    "testing",
+    "e2e",
+    "page-object-model",
+    "pom",
+    "javascript"
+  ],
+  "author": "Abhishek Tiwari <abhishekrntiwari@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/abhirn29/playwright-automation-framework.git"
+  },
+  "bugs": {
+    "url": "https://github.com/abhirn29/playwright-automation-framework/issues"
+  },
+  "homepage": "https://github.com/abhirn29/playwright-automation-framework#readme",
+  "devDependencies": {
+    "@faker-js/faker": "^10.5.0",
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^25.5.0",
+    "dotenv": "^16.4.5"
+  }
+}
