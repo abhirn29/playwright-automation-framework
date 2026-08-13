@@ -14,7 +14,7 @@ class ConfirmationPage {
   constructor(page) {
     this.page = page;
     this.successHeading = page.locator('h1');
-    this.orderIdLabel = page.locator('.ng-star-inserted');
+    this.orderIdLabel = page.locator('.ng-star-inserted').filter({ hasText: /[a-f0-9]{24}/i }).first();
     this.viewOrdersButton = page.locator(".btn.btn-custom[routerlink='/dashboard/myorders']");
   }
 
@@ -34,6 +34,7 @@ class ConfirmationPage {
    * @throws {Error} If order ID cannot be parsed from the page
    */
   async getOrderId() {
+    await this.orderIdLabel.waitFor({ state: 'visible', timeout: 15000 });
     const raw = await this.orderIdLabel.textContent();
     const match = raw.match(/([a-f0-9]{24})/i);
     if (!match) throw new Error(`Could not parse order ID from: "${raw}"`);

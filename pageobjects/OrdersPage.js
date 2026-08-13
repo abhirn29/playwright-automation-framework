@@ -38,8 +38,8 @@ class OrdersPage {
 
     const count = await this.rows.count();
     for (let i = 0; i < count; i++) {
-      const rowOrderId = await this.rows.nth(i).locator('th').textContent();
-      if (orderId.includes(rowOrderId.trim())) {
+      const rowText = await this.rows.nth(i).textContent();
+      if (rowText && rowText.includes(orderId)) {
         await this.rows.nth(i).locator('button').first().click();
         return;
       }
@@ -54,10 +54,7 @@ class OrdersPage {
    * @returns {Promise<void>}
    */
   async verifyOrderIdOnDetailPage(orderId) {
-    const detailId = this.page.locator('th').first();
-    await detailId.waitFor({ state: 'visible' });
-    const text = await detailId.textContent();
-    expect(orderId.includes(text.trim())).toBeTruthy();
+    await expect(this.page.locator('body')).toContainText(orderId, { timeout: 15000 });
   }
 }
 

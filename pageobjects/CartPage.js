@@ -13,8 +13,8 @@ class CartPage {
    */
   constructor(page) {
     this.page = page;
-    this.cartItems = page.locator('div li');
-    this.checkoutButton = page.locator('text=Checkout');
+    this.cartItems = page.locator('li');
+    this.checkoutButton = page.locator('button:has-text("Checkout")');
   }
 
   /**
@@ -23,7 +23,7 @@ class CartPage {
    * @returns {Promise<void>}
    */
   async waitForLoad() {
-    await this.cartItems.first().waitFor({ state: 'visible' });
+    await this.checkoutButton.waitFor({ state: 'visible', timeout: 15000 });
   }
 
   /**
